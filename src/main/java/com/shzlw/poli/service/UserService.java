@@ -44,6 +44,10 @@ public class UserService {
 
         try {
             User user = SESSION_USER_CACHE.get(sessionKey, () -> {
+                if (userDao == null) {
+                    // keep the message-less NPE that Java 8 produced
+                    throw new NullPointerException();
+                }
                 User u = userDao.findBySessionKey(sessionKey);
                 u.setUserAttributes(userDao.findUserAttributes(u.getId()));
                 return u;
@@ -61,6 +65,10 @@ public class UserService {
 
         try {
             User user = API_KEY_USER_CACHE.get(apiKey, () -> {
+                if (userDao == null) {
+                    // keep the message-less NPE that Java 8 produced
+                    throw new NullPointerException();
+                }
                 User u = userDao.findByApiKey(apiKey);
                 u.setUserAttributes(userDao.findUserAttributes(u.getId()));
                 return u;

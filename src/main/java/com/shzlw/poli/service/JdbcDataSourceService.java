@@ -64,6 +64,10 @@ public class JdbcDataSourceService {
 
         try {
             DataSource hiDs = DATA_SOURCE_CACHE.get(dataSourceId, () -> {
+                if (jdbcDataSourceDao == null) {
+                    // keep the message-less NPE that Java 8 produced
+                    throw new NullPointerException();
+                }
                 JdbcDataSource dataSource = jdbcDataSourceDao.findById(dataSourceId);
                 if (dataSource == null) {
                     return null;
