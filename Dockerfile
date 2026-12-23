@@ -5,7 +5,9 @@ WORKDIR /app/src
 COPY . .
 
 # Install node and npm
-RUN apk add --update nodejs nodejs-npm
+RUN apk add --update nodejs npm
+# webpack 4 needs the older OpenSSL hash that Node 17 and later refuse
+ENV NODE_OPTIONS --openssl-legacy-provider
 
 ENV MAVEN_VERSION 3.5.4
 ENV MAVEN_HOME /usr/lib/mvn
