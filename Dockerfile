@@ -1,5 +1,5 @@
 # Build
-FROM openjdk:8-jdk-alpine as builder
+FROM eclipse-temurin:17-jdk-alpine as builder
 
 WORKDIR /app/src
 COPY . .
@@ -21,7 +21,7 @@ RUN wget http://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/ap
 RUN ./build.sh
 
 # Deploy
-FROM openjdk:8-jre-alpine
+FROM eclipse-temurin:17-jre-alpine
 
 WORKDIR /app
 
