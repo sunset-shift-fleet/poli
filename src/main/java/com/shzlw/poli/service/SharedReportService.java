@@ -52,10 +52,6 @@ public class SharedReportService {
 
         try {
             SharedLinkInfo info = SHARE_LINK_INFO_CACHE.get(shareKey, () -> {
-                if (userDao == null) {
-                    // keep the message-less NPE that Java 8 produced
-                    throw new NullPointerException();
-                }
                 User u = userDao.findByShareKey(shareKey);
                 u.setUserAttributes(userDao.findUserAttributes(u.getId()));
                 SharedReport sharedReport = sharedReportDao.findByShareKey(shareKey);
